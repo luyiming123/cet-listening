@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env*
+generator/cache/
+generator/result/
+generator/timing.json
+*.log
+.DS_Store

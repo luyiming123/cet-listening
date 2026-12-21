@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>换手机之前 · 四级听力精练</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193835;background:#f6f6ef;font:16px/1.6 'Segoe UI','Microsoft YaHei',sans-serif}
+main{max-width:910px;margin:auto;padding:20px 22px 60px}header,.row,nav,.play{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid #cdd9d4;padding-bottom:13px;font-weight:650;font-size:14px}
+.logo{background:#114d46;color:#ddf6a6;border-radius:7px;padding:5px 11px;margin-right:10px;letter-spacing:1px}
+h1{margin:18px 0 0;font-size:30px}h2{font-size:21px;margin:14px 0 4px}h3{font-size:17px;margin:7px 0}
+p{margin:5px 0}a,.seek{color:#126457}a:hover{text-decoration-thickness:2px}
+small,.sub{color:#526c67;font-size:14px}button,textarea{font:inherit;color:inherit}button{background:transparent;cursor:pointer;border:0;padding:7px 11px;border-radius:10px}
+button:hover{background:#e2ece6}button:focus-visible,summary:focus-visible{outline:3px solid #d79532}
+nav{gap:6px;margin:17px 0 9px}nav button{flex:1;border:1px solid #cedad5;text-align:left;font-size:15px;white-space:nowrap;padding:9px 12px}
+nav small{display:block;font:13px/1.65 Consolas,monospace}
+nav .on,nav .on:hover,.action,.action:hover{background:#126054;color:white}nav .on small{color:#ccedc9}
+.play{background:#123f3b;padding:16px 20px;color:white;border-radius:16px;gap:17px;position:sticky;top:4px;z-index:2;box-shadow:0 5px 15px #17372e12}
+.play button{color:#e3f4e6;font-size:14px}.play button:hover{background:#23554d}
+#play{width:48px;height:48px;color:#10463e;border-radius:50%;background:#d3f29b;display:grid;place-items:center;flex:none}
+.timeline{flex:1;min-width:0}input[type=range]{margin:5px 0 0;cursor:pointer;width:100%;accent-color:#cbf29e}
+#timer{font-size:14px;font-variant-numeric:tabular-nums;color:#d7eadb}
+article,.box{background:white;padding:16px 20px;margin:13px 0;border-radius:15px;border:1px solid #dbe4dd}
+.pick{display:flex;width:100%;align-items:center;gap:12px;text-align:left;padding:7px 8px;margin-top:3px}
+.pick b{background:#edf2ee;border-radius:7px;line-height:31px;text-align:center;min-width:31px;font-size:14px}
+.pick.selected,.pick.right{background:#e2f3e8}.pick.selected b,.pick.right b{color:white;background:#126054}.pick.wrong{background:#ffebe5}.pick.wrong b{background:#a13d28;color:white}
+.pick small{display:block}.seek{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+summary{cursor:pointer;font-weight:600;padding:4px 0}details{margin:10px 0}
+.line{border-top:1px solid #e2e8e4;padding:10px 0}.line b{font-size:14px;margin-right:10px;color:#116052}.line small{display:block}
+textarea{display:block;width:100%;padding:10px;margin:10px 0;border:1px solid #b2c8be;border-radius:7px;resize:vertical;background:#fafbf8}
+.explain{margin:12px 0 5px;background:#eff5ef;border-radius:10px;padding:13px}.explain p{font-size:15px}.action{padding:10px 17px}
+h1+p{color:#126054;font-weight:600;font-size:15px}#notice{color:#a13d28}.footer{margin-top:30px;border-top:1px solid #cdd9d4;padding-top:13px}
+@media(max-width:690px){main{padding:14px 12px 45px}h1{font-size:25px}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:14px}article,.box{padding:10px}.play{padding:11px;gap:9px}.play button{padding:4px}#play{width:38px;height:38px}#timer,.timeline b{font-size:12px}.pick{padding:8px 4px;gap:9px}.row{gap:5px}.sub{font-size:13px}.logo{margin-right:5px}.seek{font-size:13px;padding:6px}}
+</style>
+<main>
+<header><div><span class="logo">CET 4</span>四级强化</div><span>12 月 21 日 · 第 1 套</span></header>
+<h1>换手机之前</h1><p>同义替换 · 言外之意 · 干扰项辨析</p>
+<p class="sub">2024 年 12 月四级第一套 Section B · 第 8–11 题原题干，配改编对话和选项。第 5 题及专项短对话为原创。</p>
+<nav></nav>
+<div class="play"><button id="play" aria-label="播放"></button>
+<div class="timeline"><div class="row"><b id="now"></b><span id="timer"></span></div>
+<input id="range" type="range" min="0" max="1800" step=".1" value="0" aria-label="整套进度"></div>
+<button id="back">退 5 秒</button></div>
+<audio id="audio" preload="metadata"></audio>
+<div id="notice" role="status"></div>
+<div id="stage"></div>
+<div class="footer sub"><details><summary>题目出处与使用说明</summary><p>第 1–2 题英文题干据新东方在线，第 3–4 题题干据懒笔记。新录音、对话和选项均为本次练习制作。以下网页含原题答案。</p><div id="sources"></div>
+<p>上方六个时间按钮可切换环节。听写、跟读和复述有较长停顿。首轮与复测分别记录，提交后才显示该轮答案。刷新或关闭页面会清空记录。</p></details></div>
+</main>
+<script>
+const d=/*DATA*/, $=id=>document.getElementById(id), a=$('audio'), letters='ABCD',all=[...d.dialogue,...d.passage];
+const fmt=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');
+const picks={0:Array(5).fill(''),5:Array(5).fill('')},locked={0:false,5:false},notes={};
+let part=-1;
+const jump=(t,s)=>'<button class="seek" data-time="'+t+'">'+s+'</button>';
+const lines=(rows,offset=-1)=>rows.map(([r,e,z],i)=>'<div class="line"><b>'+(r==='W'?'女':'男')+'</b>'+e+'<small>'+z+'</small></div>').join('');
+const fold=(t,s)=>'<details><summary>'+t+'</summary>'+s+'</details>';
+const box=s=>'<article>'+s+'</article>';
+const score=n=>d.questions.filter((q,i)=>picks[n][i]===q[2]).length;
+function quiz(n){
+ const ans=picks[n],l=locked[n],pts=d.points[n];
+ let out='<p class="sub">每题留 10 秒作答。两轮选择独立保留，建议完成复测后再提交。刷新会清空记录。</p>';
+ if(l)out+='<h2>本轮答对 '+score(n)+' / 5'+(locked[0]&&locked[5]?'　首轮 '+score(0)+' → 复测 '+score(5):'')+'</h2>';
+ d.questions.forEach(([q,z,key,skill,options,reason],i)=>{
+ if(i===0||i===4)out+='<div class="row"><h2>'+(i?'短文理解':'长对话')+'</h2>'+jump(pts[i?5:0],'重听材料')+'</div>';
+ out+=box('<div class="row"><strong>第 '+(i+1)+' 题　<small>'+(i===4?'原创':'原卷第 '+(i+8)+' 题')+'</small></strong>'+jump(pts[i===4?6:i+1],'重听问题')+'</div>'+
+ options.map(([e,c],j)=>{
+ let k=letters[j],state=l?(k===key?'right':ans[i]===k?'wrong':''):ans[i]===k?'selected':'';
+ return '<button class="pick '+state+'" aria-pressed="'+(ans[i]===k)+'" data-i="'+i+'" data-k="'+k+'" '+(l?'disabled':'')+'><b>'+k+'</b><span>'+e+(l?'<small>'+c+'</small>':'')+'</span></button>';
+ }).join('')+(l?'<div class="explain"><b>'+skill+' · 你的选择 '+ans[i]+' · 答案 '+key+'</b><p>'+q+'</p><small>'+z+'</small><p>'+reason+'</p></div>':''));
+ });
+ if(!l)out+='<div class="row"><strong id="count">已选 '+ans.filter(Boolean).length+' / 5</strong><button id="submit" class="action">提交本轮并看解析</button></div><p id="hint" role="status"></p>';
+ if(l)out+=box(fold('长对话原文与翻译',lines(d.dialogue))+fold('短文原文与翻译',lines(d.passage)));
+ return out;
+}
+function drills(n){
+ let pts=d.points[n],list=[null,d.focus,d.dictation,all,d.mini][n];
+ return list.map((r,i)=>{
+ const id=n+'-'+i;
+ let title=['','定位','听写','跟读','复述'][n]+' '+(i+1);
+ let text='',answer='';
+ if(n===1){text=r[1];answer=lines(all.slice(r[2],r[3]))}
+ if(n===2)answer=lines([[all[r[0]][0],r[1],r[2]]]);
+ if(n===3){text='<b>'+(r[0]==='W'?'女':'男')+'</b>　'+r[1];answer=r[2]}
+ if(n===4){text=r[1];answer=lines(r[2])+'<p>'+r[3]+'</p>'}
+ return box('<div class="row"><strong>'+title+'</strong>'+jump(pts[i],fmt(pts[i])+' 重听')+'</div><p>'+text+'</p>'+
+ (n<3?'<textarea rows="2" aria-label="'+title+'" data-note="'+id+'" placeholder="在这里记录，或写在纸上"></textarea>':'')+fold(n===3?'查看中文':'展开核对',answer));
+ }).join('');
+}
+function show(n){
+ part=n;
+ document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===n));
+ $('now').textContent=d.titles[n];
+ $('stage').innerHTML='<h2>'+d.titles[n]+'</h2><p>'+d.instructions[n][1]+'</p>'+(n===0||n===5?quiz(n):drills(n));
+ document.querySelectorAll('textarea').forEach(el=>{el.value=notes[el.dataset.note]||'';el.oninput=()=>notes[el.dataset.note]=el.value});
+}
+function tick(){
+ let t=a.currentTime,n=d.starts.filter(v=>v<=t+.001).length-1;
+ if(n!==part&&n>=0){const initial=part===-1;show(n);if(!initial)window.scrollTo(0,0)}
+ $('range').max=a.duration||d.starts[5]+d.secs[5];$('range').value=t;
+ $('timer').textContent=fmt(t)+' / '+fmt(Number($('range').max)+.5);
+}
+function play(){a.play().catch(()=>{$('notice').textContent='请使用浏览器打开本地 HTML 文件，或播放同目录中的 MP3。'})}
+function icon(){
+ $('play').setAttribute('aria-label',a.paused?'播放':'暂停');
+ $('play').innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="'+(a.paused?'M6 3L22 12L6 21Z':'M5 3h5v18H5zM14 3h5v18h-5z')+'"/></svg>';
+}
+document.querySelector('nav').innerHTML=d.titles.map((s,i)=>'<button data-time="'+d.starts[i]+'"><small>'+fmt(d.starts[i])+'</small>'+s+'</button>').join('');
+$('sources').innerHTML=d.sources.map(([s,url])=>'<p><a target="_blank" rel="noopener" href="'+url+'">'+s+'</a></p>').join('');
+document.onclick=e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.time!==undefined){a.currentTime=Number(b.dataset.time);tick();play();return}
+ if(b.dataset.k&&!locked[part]){
+ let i=Number(b.dataset.i);picks[part][i]=b.dataset.k;
+ b.parentNode.querySelectorAll('.pick').forEach(el=>{el.classList.toggle('selected',el===b);el.setAttribute('aria-pressed',String(el===b))});
+ $('count').textContent='已选 '+picks[part].filter(Boolean).length+' / 5';$('hint').textContent='';
+ }
+ if(b.id==='submit'){
+ let idx=picks[part].indexOf('');
+ if(idx!==-1){$('hint').textContent='请先完成第 '+(idx+1)+' 题。';return}
+ a.pause();locked[part]=true;show(part);window.scrollTo(0,0);
+ }
+};
+$('play').onclick=()=>a.paused?play():a.pause();
+$('back').onclick=()=>{a.currentTime=Math.max(0,a.currentTime-5);tick()};
+$('range').oninput=e=>{a.currentTime=Number(e.target.value);tick()};
+a.onloadedmetadata=a.ontimeupdate=tick;a.onpause=a.onplay=a.onended=icon;
+a.src='data:audio/mpeg;base64,/*AUDIO*/';icon();tick();
+</script></html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>通勤与出行 · 四级听力精练</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193835;background:#f6f6ef;font:16px/1.6 'Segoe UI','Microsoft YaHei',sans-serif}
+main{max-width:910px;margin:auto;padding:20px 22px 60px}header,.row,nav,.play{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid #cdd9d4;padding-bottom:13px;font-weight:650;font-size:14px}
+.logo{background:#114d46;color:#ddf6a6;border-radius:7px;padding:5px 11px;margin-right:10px;letter-spacing:1px}
+h1{margin:18px 0 0;font-size:30px}h2{font-size:21px;margin:14px 0 4px}h3{font-size:17px;margin:7px 0}
+p{margin:5px 0}a,.seek{color:#126457}a:hover{text-decoration-thickness:2px}
+small,.sub{color:#526c67;font-size:14px}button,textarea{font:inherit;color:inherit}button{background:transparent;cursor:pointer;border:0;padding:7px 11px;border-radius:10px}
+button:hover{background:#e2ece6}button:focus-visible,summary:focus-visible{outline:3px solid #d79532}
+nav{gap:6px;margin:17px 0 9px}nav button{flex:1;border:1px solid #cedad5;text-align:left;font-size:15px;white-space:nowrap;padding:9px 12px}
+nav small{display:block;font:13px/1.65 Consolas,monospace}
+nav .on,nav .on:hover,.action,.action:hover{background:#126054;color:white}nav .on small{color:#ccedc9}
+.play{background:#123f3b;padding:16px 20px;color:white;border-radius:16px;gap:17px;position:sticky;top:4px;z-index:2;box-shadow:0 5px 15px #17372e12}
+.play button{color:#e3f4e6;font-size:14px}.play button:hover{background:#23554d}
+#play{width:48px;height:48px;color:#10463e;border-radius:50%;background:#d3f29b;display:grid;place-items:center;flex:none}
+.timeline{flex:1;min-width:0}input[type=range]{margin:5px 0 0;cursor:pointer;width:100%;accent-color:#cbf29e}
+#timer{font-size:14px;font-variant-numeric:tabular-nums;color:#d7eadb}
+article,.box{background:white;padding:16px 20px;margin:13px 0;border-radius:15px;border:1px solid #dbe4dd}
+.pick{display:flex;width:100%;align-items:center;gap:12px;text-align:left;padding:7px 8px;margin-top:3px}
+.pick b{background:#edf2ee;border-radius:7px;line-height:31px;text-align:center;min-width:31px;font-size:14px}
+.pick.selected,.pick.right{background:#e2f3e8}.pick.selected b,.pick.right b{color:white;background:#126054}.pick.wrong{background:#ffebe5}.pick.wrong b{background:#a13d28;color:white}
+.pick small{display:block}.seek{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+summary{cursor:pointer;font-weight:600;padding:4px 0}details{margin:10px 0}
+.line{border-top:1px solid #e2e8e4;padding:10px 0}.line b{font-size:14px;margin-right:10px;color:#116052}.line small{display:block}
+textarea{display:block;width:100%;padding:10px;margin:10px 0;border:1px solid #b2c8be;border-radius:7px;resize:vertical;background:#fafbf8}
+.explain{margin:12px 0 5px;background:#eff5ef;border-radius:10px;padding:13px}.explain p{font-size:15px}.action{padding:10px 17px}
+#notice{color:#a13d28}.footer{margin-top:30px;border-top:1px solid #cdd9d4;padding-top:13px}
+@media(max-width:690px){main{padding:14px 12px 45px}h1{font-size:25px}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:14px}article,.box{padding:10px}.play{padding:11px;gap:9px}.play button{padding:4px}#play{width:38px;height:38px}#timer,.timeline b{font-size:12px}.pick{padding:8px 4px;gap:9px}.row{gap:5px}.sub{font-size:13px}.logo{margin-right:5px}.seek{font-size:13px;padding:6px}}
+</style>
+<main><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px;font-size:14px"><a href="../../index.html" style="color:#106354;text-decoration:none;font-weight:650">← 全部练习</a><a href="Training.mp3" download="pilot.mp3">下载整套 MP3</a><button id="clearProgress">重做本套</button></div>
+<header><div><span class="logo">CET 4</span>听力精练</div><span>长对话 · 短文理解</span></header>
+<h1>通勤与出行</h1>
+<p class="sub">2025 年 6 月四级第一套 · 第 8–11 题原题干，配改编对话和选项。第 5 题及专项短对话为原创。</p>
+<nav></nav>
+<div class="play"><button id="play" aria-label="播放"></button>
+<div class="timeline"><div class="row"><b id="now"></b><span id="timer"></span></div>
+<input id="range" type="range" min="0" max="1800" step=".1" value="0" aria-label="整套进度"></div>
+<button id="back">退 5 秒</button></div>
+<audio id="audio" preload="metadata"></audio>
+<div id="notice" role="status"></div>
+<div id="stage"></div>
+<div class="footer sub"><details><summary>题目出处与使用说明</summary><p>第 1–3 题的英文题干据欧路整理版，第 4 题题干据懒笔记整理版。新录音、对话和选项均为本次练习制作。以下网页含原题答案。</p><div id="sources"></div>
+<p>上方六个时间按钮可切换环节。听写、跟读和复述有较长停顿。首轮与复测分别记录，提交后才显示该轮答案。答题记录仅保存在本浏览器，可点上方按钮重做。</p></details></div>
+</main>
+<script>
+const d={"sources": [["欧路英语听力 · 2025 年 6 月四级第一套 Section B，原题 8–11", "https://dict.eudic.net/Examination/CetExam?mediaid=7e58bfdf-4ce9-11f0-8117-005056866eda"], ["懒笔记 · 同套原卷听力与解析，核对第 11 题", "https://english-exam.lazynote.cn/cet4/sections/listening/2025-06-1/"]], "dialogue": [["M", "Hey, you're early! I thought you were going to take the later train today.", "嘿，你来得真早！我还以为你今天打算坐晚一班的地铁呢。"], ["W", "I did. And honestly, I wish I'd walked. I'm getting so tired of rush hour in this city.", "我是坐了晚一班。说真的，还不如走过来呢。我实在受够了这座城市的上下班高峰。"], ["M", "What happened? Another delay?", "怎么了？又晚点了？"], ["W", "No, the train was right on time. But it was so packed I couldn't even reach into my bag for my phone.", "没有，地铁很准时。但人挤人，我连把手伸进包里拿手机都做不到。"], ["M", "And on a day like this, too. It's already eighty degrees outside.", "还偏偏赶上这种天气。外面已经有华氏八十度了。"], ["W", "Exactly. We were all standing there, sweating. You know what would make a real difference?", "可不是嘛。我们全都站在那儿冒汗。你知道什么办法能真正改善这种情况吗？"], ["M", "Let me guess. More trains? Or maybe they should replace those old cars altogether.", "让我猜猜。增开列车？或者干脆把那些老车厢都换了。"], ["W", "They could start by putting air conditioning in the cars they already have. Even a crowded ride would be bearable then.", "可以先给现有的车厢装空调。那样的话，就算拥挤也还能忍受。"], ["M", "I see what you mean. I'm glad I switched to the bus when I moved last spring.", "我明白你的意思。好在我去年春天搬家后改坐公交车了。"], ["W", "Really? I thought you lived just around the corner from the office.", "真的？我以为你就住在办公室附近呢。"], ["M", "I used to. Now I catch the number thirty-six right outside my building. It drops me off across the street from work.", "以前是。现在我在楼下坐三十六路，正好在公司马路对面下车。"], ["W", "How long are you on the bus?", "你在公交车上要坐多久？"], ["M", "Half an hour, usually. No transfers. I get a seat most days, so I can read on the way in.", "一般半小时。不用换乘。大多数时候都有座位，我上班路上还能看看书。"], ["W", "That sounds pretty good. My lease is up in September. Maybe I should look for a place on your bus route.", "听起来真不错。我的租约九月到期。也许我该沿着你那条公交线找房子。"], ["M", "The agent who found my apartment knows that neighborhood really well. I could call him for you.", "帮我找公寓的中介很熟悉那一带。我可以替你给他打个电话。"], ["W", "Thanks, but I'd rather talk to him myself. Could you text me his phone number when you have a minute?", "谢谢，不过我想自己跟他谈。你有空的时候能把他的电话号码发给我吗？"], ["M", "Sure. I'll do it as soon as we get upstairs.", "没问题。咱们一上楼我就发。"]], "passage": [["W", "Here's a quick update for everyone who takes the campus shuttle. Starting Monday, workers will be repairing the steps outside the main library.", "经常乘坐校园接驳车的同学请注意。周一起，工人将维修主图书馆外的台阶。"], ["W", "The library will stay open, but the bus stop in front of it will be closed for two weeks.", "图书馆正常开放，但门前的车站将停用两周。"], ["W", "If you normally catch the shuttle there, walk past the bookstore and turn left at the clock tower.", "如果你平时在那里乘车，请经过书店，在钟楼处左转。"], ["W", "You'll see a temporary stop beside the entrance to the science center. Look for a yellow sign.", "在科学中心入口旁会有一个临时站点。请留意黄色标牌。"], ["W", "The trip itself won't take any longer, and the buses will still run every fifteen minutes.", "车程不会变长，仍是每十五分钟一班。"], ["W", "It does take about five minutes to walk from the library to the new stop, though, so give yourself a little extra time.", "不过，从图书馆走到新站点大约需要五分钟，请稍微提前一点出发。"]], "questions": [["Why is the woman complaining?", "女士为什么抱怨？", "A", "主旨与原因", [["She finds commuting at peak times unbearable.", "她受不了高峰期的通勤。"], ["Her train has been running late all week.", "她坐的列车整周都在晚点。"], ["She lost her phone on the subway.", "她在地铁上丢了手机。"], ["She had to walk the whole way to work.", "她不得不全程走路上班。"]], "先听语气，再排除错误原因。男士猜测晚点，女士用 right on time 否定了他。packed 和 sweating 描述拥挤与闷热。I wish I'd walked 表示她当时没走路，现在觉得走路反而更好。"], ["What does the woman suggest doing?", "女士提出了什么建议？", "C", "分清说话人", [["Buying a new fleet of trains.", "购置一批新列车。"], ["Running extra trains in the morning.", "早上增开列车。"], ["Fitting existing subway cars with air conditioning.", "给现有地铁车厢加装空调。"], ["Reducing fares during the summer.", "夏季降低票价。"]], "男士先猜增开列车或更换车厢，这两项都不能算作女士的建议。女士用 start by 引出第一步，they already have 限定了要改造的是现有车厢。"], ["What do we learn about the man from the conversation?", "对话透露了男士的什么情况？", "C", "数字与时间", [["He still lives within walking distance of work.", "他现在仍住在步行就能上班的地方。"], ["He has to change buses on his way in.", "他上班途中要换公交车。"], ["His bus journey usually takes thirty minutes.", "他乘公交车通常需要三十分钟。"], ["He takes the subway every morning.", "他每天早上都坐地铁。"]], "I used to 表示那是过去的情况。thirty-six 是线路编号，half an hour 才是乘车时间，也就是 thirty minutes。No transfers 说明他不用换乘。"], ["What does the woman ask the man to do at the end of the conversation?", "对话末尾，女士请男士做什么？", "B", "请求与指代", [["Arrange a viewing for her.", "替她安排看房。"], ["Text her the real estate agent’s contact number.", "把房产中介的联系电话发给她。"], ["Call the agent on her behalf.", "代她打电话给中介。"], ["Find her an apartment by September.", "九月前帮她找到公寓。"]], "男士主动提出替她打电话，女士在 Thanks, but 后说明想亲自谈。Could you 才引出她实际提出的请求。his 指前文的中介，text 在这里是动词，意思是发短信。"], ["Where should students board the shuttle while the steps are being repaired?", "维修台阶期间，学生应该在哪里乘坐接驳车？", "D", "地点与路线", [["In front of the main library.", "主图书馆门前。"], ["Outside the bookstore.", "书店外。"], ["At the foot of the clock tower.", "钟楼下。"], ["By the entrance to the science center.", "科学中心入口旁。"]], "按动词区分地点。图书馆是原站点，walk past 表示经过书店，turn left 表示在钟楼转弯。temporary stop 后面的 beside 才标明临时车站的位置，与 by 同义。"]], "focus": [["Listen for the problem. Which explanation does the woman rule out right away?", "抓原因。女士当即否定了哪一种解释？", 0, 4], ["Separate the two speakers' ideas. Write down one suggestion from each person.", "分清两人的建议，分别记下一个。", 4, 8], ["Listen for a change in the man's routine. Label each number you hear.", "听男士的出行变化，标出每个数字的含义。", 8, 13], ["Notice the offer and the request. Who is going to make the call?", "分清主动提议与请求，判断由谁打电话。", 13, 17], ["Sketch the route as you listen. Mark the old stop, the turn, and the new stop.", "边听边画路线，标出旧站、转弯处和新站。", 17, 23]], "dictation": [[1, "And honestly, I wish I'd walked.", "说真的，我当时还不如走过来。"], [3, "No, the train was right on time.", "没有，地铁很准时。"], [5, "You know what would make a real difference?", "你知道什么能真正改善情况吗？"], [7, "Even a crowded ride would be bearable then.", "到时就算拥挤也能忍受。"], [10, "Now I catch the number thirty-six right outside my building.", "现在我就在楼下坐三十六路。"], [12, "Half an hour, usually. No transfers.", "通常半小时。不用换乘。"], [13, "My lease is up in September.", "我的租约九月到期。"], [15, "Thanks, but I'd rather talk to him myself.", "谢谢，不过我更想自己跟他谈。"], [19, "Walk past the bookstore and turn left at the clock tower.", "经过书店，在钟楼处左转。"], [20, "You'll see a temporary stop beside the entrance to the science center.", "你会看到科学中心入口旁有一个临时站点。"]], "mini": [["Listen for a correction. Summarize the real cause of the problem.", "纠正信息 · 复述真正原因", [["W", "Did the rain slow you down on your way to the interview?", "你去面试的路上是因为下雨才耽搁了吗？"], ["M", "Actually, I got there early. I just went to the wrong floor and spent ten minutes looking for the room.", "其实我早到了。只是我走错了楼层，花了十分钟找房间。"]], "Actually 后才是实情。耽搁在找房间，跟雨无关。"], ["Keep track of who suggests what. Repeat both ideas in your own words.", "说话人 · 分别复述两人的想法", [["M", "We could print the whole report tonight and hand everyone a copy tomorrow.", "我们可以今晚打印整份报告，明天人手发一份。"], ["W", "Why don't we just send them the file and print the charts? That would save a lot of paper.", "何不直接把文件发给大家，只打印图表呢？那样能省不少纸。"]], "男士想打印全文，女士用 Why don't we 提议发电子版、只印图表。"], ["Make a note of each number and say what it refers to.", "数字 · 区分编号、频率和时长", [["W", "Is that the number eighteen bus? I thought it only came once an hour.", "那是十八路吗？我还以为一小时才有一班。"], ["M", "They changed the schedule. It comes every twenty minutes now, and it takes about forty minutes to get downtown.", "时刻表改过了。现在每二十分钟一班，到市中心约四十分钟。"]], "18 是线路，20 分钟是现在的发车间隔，40 分钟才是车程。"], ["Follow the request. Say what each person will do next.", "请求 · 说出两人各自的下一步", [["M", "Would you like me to book a table for the team dinner? I know the manager.", "要我为团队聚餐订位吗？我认识经理。"], ["W", "I can handle the reservation. Just send me the final head count before lunch, if you can.", "我来订位就好。方便的话，你午饭前把最终人数发给我就行。"]], "女士自己订位，请男士发人数。head count 表示人数。"], ["Picture the route. Describe the destination without naming the landmarks you pass.", "路线 · 复述终点，排除途经地点", [["W", "Do I pick up my race number at the gym like last year?", "我和去年一样去体育馆领参赛号码吗？"], ["M", "They moved the desk. Go through the gym, past the pool, and you'll find it just inside the east gate.", "服务台搬了。穿过体育馆，经过泳池，东门内侧就是。"]], "去年在体育馆，今年要穿过体育馆、经过泳池，到东门内侧。"]], "titles": ["首轮盲听", "分段定位", "短句听写", "逐句跟读", "短对话迁移", "整组复测"], "instructions": [["Part one. Look over the choices. Listen to the conversation and answer questions one through four. Then listen to a campus announcement and answer question five.", "先预览选项。长对话对应第 1 至 4 题，校园通知对应第 5 题。"], ["Part two. Listen again, one section at a time. Use the pause after each section to jot down the words that support your choice.", "按段复听。利用停顿记下支持你选择的词句。"], ["Part three. Take out a pen. You'll hear ten short extracts twice each. Write down exactly what you hear. Pay attention to small words and contractions.", "准备纸笔。每个片段读两遍，逐字听写，留意小词和缩读。"], ["Part four. Repeat each line during the pause. Try to match the speaker's stress and rhythm. If a line is long, repeat the last part first.", "在停顿时模仿重音和节奏。太长的句子可以先跟读后半句。"], ["Part five. Here are five new conversations. Listen once, retell the key detail aloud, then listen again to check. These are practice drills. You don't need to choose an answer.", "听五组新对话，第一次听后口头复述重点，再听一遍自查。本环节不计分。"], ["Part six. Put your notes aside. Listen one more time and make a fresh choice for each question.", "收起笔记，独立重做五题。"]], "starts": [0, 265.92, 542.93, 886.065, 1256.245, 1529.415], "secs": [265.92, 277.01, 343.135, 370.18, 273.17, 251.14], "points": [[39.73, 143.36, 156.45, 169.69, 183.8, 202.27, 250.49], [276.83, 323.53, 373.38, 424.43, 471.44], [555.95, 586.39, 616.992, 647.817, 679.942, 715.952, 746.852, 775.112, 808.737, 846.43], [898.605, 910.549, 930.092, 936.123, 955.025, 966.66, 983.211, 998.504, 1017.098, 1029.326, 1041.199, 1061.455, 1066.226, 1084.369, 1101.941, 1117.115, 1133.951, 1142.784, 1169.334, 1185.149, 1202.484, 1219.106, 1236.75], [1270.735, 1320.745, 1373.005, 1426.375, 1477.565], [1546.515, 1650.145, 1663.235, 1676.475, 1690.585, 1709.055, 1757.275]]}, $=id=>document.getElementById(id), a=$('audio'), letters='ABCD',all=[...d.dialogue,...d.passage];
+const fmt=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');
+const picks={0:Array(5).fill(''),5:Array(5).fill('')},locked={0:false,5:false},notes={};
+let part=-1;
+const jump=(t,s)=>'<button class="seek" data-time="'+t+'">'+s+'</button>';
+const lines=(rows,offset=-1)=>rows.map(([r,e,z],i)=>'<div class="line"><b>'+(r==='W'?'女':'男')+'</b>'+e+'<small>'+z+'</small></div>').join('');
+const fold=(t,s)=>'<details><summary>'+t+'</summary>'+s+'</details>';
+const box=s=>'<article>'+s+'</article>';
+const score=n=>d.questions.filter((q,i)=>picks[n][i]===q[2]).length;
+function quiz(n){
+ const ans=picks[n],l=locked[n],pts=d.points[n];
+ let out='<p class="sub">先听材料，再按报号选择。每题留 10 秒。可在复测后回到首轮提交，避免提前看到解析。</p>';
+ if(l)out+='<h2>本轮答对 '+score(n)+' / 5'+(locked[0]&&locked[5]?'　首轮 '+score(0)+' → 复测 '+score(5):'')+'</h2>';
+ d.questions.forEach(([q,z,key,skill,options,reason],i)=>{
+ if(i===0||i===4)out+='<div class="row"><h2>'+(i?'短文理解':'长对话')+'</h2>'+jump(pts[i?5:0],'重听材料')+'</div>';
+ out+=box('<div class="row"><strong>第 '+(i+1)+' 题　<small>'+(i===4?'原创':'原卷第 '+(i+8)+' 题')+'</small></strong>'+jump(pts[i===4?6:i+1],'重听问题')+'</div>'+
+ options.map(([e,c],j)=>{
+ let k=letters[j],state=l?(k===key?'right':ans[i]===k?'wrong':''):ans[i]===k?'selected':'';
+ return '<button class="pick '+state+'" aria-pressed="'+(ans[i]===k)+'" data-i="'+i+'" data-k="'+k+'" '+(l?'disabled':'')+'><b>'+k+'</b><span>'+e+(l?'<small>'+c+'</small>':'')+'</span></button>';
+ }).join('')+(l?'<div class="explain"><b>'+skill+' · 你的选择 '+ans[i]+' · 答案 '+key+'</b><p>'+q+'</p><small>'+z+'</small><p>'+reason+'</p></div>':''));
+ });
+ if(!l)out+='<div class="row"><strong id="count">已选 '+ans.filter(Boolean).length+' / 5</strong><button id="submit" class="action">提交本轮并看解析</button></div><p id="hint" role="status"></p>';
+ if(l)out+=box(fold('长对话原文与翻译',lines(d.dialogue))+fold('短文原文与翻译',lines(d.passage)));
+ return out;
+}
+function drills(n){
+ let pts=d.points[n],list=[null,d.focus,d.dictation,all,d.mini][n];
+ return list.map((r,i)=>{
+ const id=n+'-'+i;
+ let title=['','定位','听写','跟读','复述'][n]+' '+(i+1);
+ let text='',answer='';
+ if(n===1){text=r[1];answer=lines(all.slice(r[2],r[3]))}
+ if(n===2)answer=lines([[all[r[0]][0],r[1],r[2]]]);
+ if(n===3){text='<b>'+(r[0]==='W'?'女':'男')+'</b>　'+r[1];answer=r[2]}
+ if(n===4){text=r[1];answer=lines(r[2])+'<p>'+r[3]+'</p>'}
+ return box('<div class="row"><strong>'+title+'</strong>'+jump(pts[i],fmt(pts[i])+' 重听')+'</div><p>'+text+'</p>'+
+ (n<3?'<textarea rows="2" aria-label="'+title+'" data-note="'+id+'" placeholder="在这里记录，或写在纸上"></textarea>':'')+fold(n===3?'查看中文':'展开核对',answer));
+ }).join('');
+}
+function show(n){
+ part=n;
+ document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===n));
+ $('now').textContent=d.titles[n];
+ $('stage').innerHTML='<h2>'+d.titles[n]+'</h2><p>'+d.instructions[n][1]+'</p>'+(n===0||n===5?quiz(n):drills(n));
+ document.querySelectorAll('textarea').forEach(el=>{el.value=notes[el.dataset.note]||'';el.oninput=()=>notes[el.dataset.note]=el.value});
+}
+function tick(){
+ let t=a.currentTime,n=d.starts.filter(v=>v<=t+.001).length-1;
+ if(n!==part&&n>=0){const initial=part===-1;show(n);if(!initial)window.scrollTo(0,0)}
+ $('range').max=a.duration||d.starts[5]+d.secs[5];$('range').value=t;
+ $('timer').textContent=fmt(t)+' / '+fmt(Number($('range').max)+.5);
+}
+function play(){a.play().catch(()=>{$('notice').textContent='音频加载失败，请检查连接后重试或下载 MP3。'})}
+function icon(){
+ $('play').setAttribute('aria-label',a.paused?'播放':'暂停');
+ $('play').innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="'+(a.paused?'M6 3L22 12L6 21Z':'M5 3h5v18H5zM14 3h5v18h-5z')+'"/></svg>';
+}
+document.querySelector('nav').innerHTML=d.titles.map((s,i)=>'<button data-time="'+d.starts[i]+'"><small>'+fmt(d.starts[i])+'</small>'+s+'</button>').join('');
+$('sources').innerHTML=d.sources.map(([s,url])=>'<p><a target="_blank" rel="noopener" href="'+url+'">'+s+'</a></p>').join('');
+document.onclick=e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.time!==undefined){seekTo(Number(b.dataset.time),true);return}
+ if(b.dataset.k&&!locked[part]){
+ let i=Number(b.dataset.i);picks[part][i]=b.dataset.k;
+ b.parentNode.querySelectorAll('.pick').forEach(el=>{el.classList.toggle('selected',el===b);el.setAttribute('aria-pressed',String(el===b))});
+ $('count').textContent='已选 '+picks[part].filter(Boolean).length+' / 5';$('hint').textContent='';
+ }
+ if(b.id==='submit'){
+ let idx=picks[part].indexOf('');
+ if(idx!==-1){$('hint').textContent='请先完成第 '+(idx+1)+' 题。';return}
+ a.pause();locked[part]=true;show(part);window.scrollTo(0,0);
+ }
+};
+$('play').onclick=()=>a.paused?play():a.pause();
+$('back').onclick=()=>{a.currentTime=Math.max(0,a.currentTime-5);tick()};
+$('range').oninput=e=>{seekTo(Number(e.target.value),false)};
+a.onloadedmetadata=a.ontimeupdate=tick;a.onpause=a.onplay=a.onended=icon;
+
+const saveKey='cet-practice:pilot';
+let previous={},lastWritten=-1;
+try{
+ previous=JSON.parse(localStorage.getItem(saveKey))||{};
+ if(previous.picks){Object.assign(picks,previous.picks);Object.assign(locked,previous.locked);Object.assign(notes,previous.notes)}
+}catch{}
+function saveProgress(){
+ try{
+   const time=a.readyState?a.currentTime:(previous.time||0);
+   localStorage.setItem(saveKey,JSON.stringify({time,picks,locked,notes}));
+ }catch{$('notice').textContent='当前浏览器无法保存练习进度。'}
+}
+window.addEventListener('pagehide',saveProgress);
+document.addEventListener('input',saveProgress);
+document.addEventListener('click',e=>{if(e.target.closest('.pick,#submit'))saveProgress()});
+a.addEventListener('pause',saveProgress);
+a.addEventListener('timeupdate',()=>{
+ const now=Math.floor(a.currentTime/4);
+ if(!a.paused && now!==lastWritten){saveProgress();lastWritten=now}
+});
+a.addEventListener('loadedmetadata',()=>{
+ if(previous.time>0 && previous.time<a.duration-1){a.currentTime=previous.time;tick()}
+},{once:true});
+$('clearProgress').onclick=()=>{
+ if(!confirm('清除本套在此浏览器的答题记录、笔记和播放进度？'))return;
+ a.pause();a.currentTime=0;
+ for(const k of [0,5]){picks[k].fill('');locked[k]=false}
+ for(const k in notes)delete notes[k];
+ previous={};show(0);tick();window.scrollTo(0,0);
+ try{localStorage.removeItem(saveKey)}catch{}
+};
+
+async function loadTrack(){
+ const file='Training.mp3';
+ try{
+   if(location.protocol.startsWith('http')){
+     const response=await fetch(file,{method:'HEAD'});
+     if(response.ok && response.headers.get('accept-ranges')!=='bytes'){
+       $('notice').textContent='正在加载音频以支持分段播放…';
+       const data=await fetch(file);
+       if(data.ok){a.src=URL.createObjectURL(await data.blob());return}
+     }
+   }
+ }catch{}finally{$('notice').textContent=''}
+ a.src=file;
+}
+function seekTo(t,autoplay){
+ previous.time=t;
+ const move=()=>{a.currentTime=t;tick();saveProgress();if(autoplay)play()};
+ if(a.readyState)move();
+ else a.addEventListener('loadedmetadata',move,{once:true});
+}
+
+loadTrack();icon();tick();
+</script></html>

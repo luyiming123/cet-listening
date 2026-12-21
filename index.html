@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#114941">
+<title>每日听力 · 四六级英语</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ef;color:#163c37;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{width:min(900px,100%);margin:auto;padding:24px 24px 54px}
+header,header b,.row,.tile,.action,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:0 0 23px;font-size:14px}header b{font-size:17px}header svg{background:#104d44;padding:7px;border-radius:11px}
+a{text-decoration:none;color:inherit}a:focus-visible{outline:3px solid #dc8733;outline-offset:3px}
+#featured{position:relative;overflow:hidden;background:#103f39;color:#fff;border-radius:24px;padding:36px 40px}
+#featured>div{position:relative}#featured svg{position:absolute;right:-8%;top:4%;width:57%;height:92%;opacity:.75}
+h1{font-size:clamp(29px,5vw,43px);margin:18px 0 3px;line-height:1.35;max-width:72%}
+.meta{justify-content:flex-start;font-size:14px;color:#d6f3a4;font-weight:600;letter-spacing:.6px}
+p{margin:4px 0;color:#54706c;font-size:14px}#featured p{color:#d3ebe2;font-size:16px;width:66%}
+.action{display:inline-flex;gap:18px;background:#d2f19d;border-radius:12px;padding:11px 20px;margin-top:26px;color:#113e39;font-weight:650}
+.action:hover{background:#e5ffc0}
+.row{margin:28px 0 10px}h2{font-size:20px;margin:0}
+.tile{border-radius:16px;background:white;border:1px solid #d8e1db;margin:10px 0;padding:17px 21px;gap:18px}
+.tile:hover{border-color:#196957;background:#fcfffa}
+.tag{background:#ebf3eb;font-weight:680;font-size:14px;min-width:63px;text-align:center;padding:12px 4px;border-radius:11px}
+.copy{flex:1}.copy strong{font-size:18px}.copy p{margin:1px 0}
+.time{font-size:14px;color:#49675f;font-variant-numeric:tabular-nums}.next{color:#177566;font-size:22px}
+footer{font-size:13px;color:#54706c;border-top:1px solid #ceddd5;margin-top:24px;padding-top:15px}
+@media(max-width:600px){main{padding:18px 14px 36px}header{font-size:12px;padding-bottom:18px}header b{font-size:16px}#featured{padding:23px 20px}#featured svg{right:-27%;width:72%;opacity:.42}#featured p{font-size:14px;width:85%}h1{max-width:100%}.tile{padding:13px 12px;gap:10px}.tag{font-size:12px;min-width:47px}.copy strong{font-size:16px}.time,.copy p{font-size:12px}.next{display:none}.row{margin-top:20px}}
+</style></head>
+<body><main>
+<header><b><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d2f19d" stroke-width="2.4" stroke-linecap="round"><path d="M2 10v4m5-9v14m5-17v20m5-16v12m5-8v4"/></svg>每日听力</b><span>大学英语四级 · 六级</span></header>
+<section id="featured">
+<svg id="wave" viewBox="0 0 420 268" aria-hidden="true"></svg>
+<div><div class="meta" id="date"></div><h1></h1><p id="topic"></p><a class="action" id="go">开始练习 <span>→</span></a></div>
+</section>
+<div class="row"><h2>全部练习</h2><p id="count"></p></div>
+<div id="library"></div>
+<footer>用耳机听完材料和问题，再选答案。正式练习的笔记与进度保存在当前浏览器，换设备可独立作答。</footer>
+</main>
+<script src="library.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+for(let i=0;i<68;i++){
+ let h=5+Math.abs(Math.sin(i*.51)*Math.cos(i*.173)+.36*Math.sin(i*1.74))*103*Math.sin(i/69*Math.PI);
+ let line=document.createElementNS('http://www.w3.org/2000/svg','path');
+ line.setAttribute('d','M '+(i*6.3)+' '+(134-h)+' v '+h*2);
+ line.setAttribute('stroke',i%7===0?'#e2ffb5':'#88cdac');line.setAttribute('stroke-width','3.5');line.setAttribute('stroke-linecap','round');$('wave').append(line)
+}
+const href=o=>'lessons/'+o.id+'/index.html',latest=library[0];
+function state(o){try{return JSON.parse(localStorage.getItem('cet-practice:'+o.id))||{}}catch{return {}}}
+function refresh(){
+ const saved=state(latest);
+ $('date').textContent='最新练习　'+latest.id.replaceAll('-','.')+'　/　'+latest.duration;
+ document.querySelector('h1').textContent=latest.title;
+ $('topic').textContent=latest.focus;
+ $('go').href=href(latest);
+ $('go').firstChild.textContent=(saved.time||saved.picks?'继续练习':'开始练习')+'　';
+ $('count').textContent='共 '+library.length+' 套';
+ $('library').replaceChildren();
+ for(const item of library){
+ const a=document.createElement('a'),s=state(item);
+ a.className='tile';a.href=href(item);
+ a.innerHTML='<span class="tag"></span><div class="copy"><strong></strong><p></p></div><div class="time"></div><span class="next">→</span>';
+ a.querySelector('.tag').textContent=item.id.startsWith('20')?item.id.slice(5).replace('-','/'):'试听';
+ a.querySelector('strong').textContent=item.title;
+ a.querySelector('p').textContent=item.level+' · '+item.count+' 题'+(s.locked?.[5]?' · 已复测':s.locked?.[0]?' · 首轮完成':s.picks?' · 进行中':'');
+ a.querySelector('.time').textContent=item.duration;
+ $('library').append(a)
+ }
+}
+refresh();window.addEventListener('pageshow',refresh)
+</script></body></html>
