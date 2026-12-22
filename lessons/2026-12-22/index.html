@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>周日晚餐 · 四级听力精练</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193835;background:#f6f6ef;font:16px/1.6 'Segoe UI','Microsoft YaHei',sans-serif}
+main{max-width:910px;margin:auto;padding:20px 22px 60px}header,.row,nav,.play{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid #cdd9d4;padding-bottom:13px;font-weight:650;font-size:14px}
+.logo{background:#114d46;color:#ddf6a6;border-radius:7px;padding:5px 11px;margin-right:10px;letter-spacing:1px}
+h1{margin:18px 0 0;font-size:30px}h2{font-size:21px;margin:14px 0 4px}h3{font-size:17px;margin:7px 0}
+p{margin:5px 0}a,.seek{color:#126457}a:hover{text-decoration-thickness:2px}
+small,.sub{color:#526c67;font-size:14px}button,textarea{font:inherit;color:inherit}button{background:transparent;cursor:pointer;border:0;padding:7px 11px;border-radius:10px}
+button:hover{background:#e2ece6}button:focus-visible,summary:focus-visible{outline:3px solid #d79532}
+nav{gap:6px;margin:17px 0 9px}nav button{flex:1;border:1px solid #cedad5;text-align:left;font-size:15px;white-space:nowrap;padding:9px 12px}
+nav small{display:block;font:13px/1.65 Consolas,monospace}
+nav .on,nav .on:hover,.action,.action:hover{background:#126054;color:white}nav .on small{color:#ccedc9}
+.play{background:#123f3b;padding:16px 20px;color:white;border-radius:16px;gap:17px;position:sticky;top:4px;z-index:2;box-shadow:0 5px 15px #17372e12}
+.play button{color:#e3f4e6;font-size:14px}.play button:hover{background:#23554d}
+#play{width:48px;height:48px;color:#10463e;border-radius:50%;background:#d3f29b;display:grid;place-items:center;flex:none}
+.timeline{flex:1;min-width:0}input[type=range]{margin:5px 0 0;cursor:pointer;width:100%;accent-color:#cbf29e}
+#timer{font-size:14px;font-variant-numeric:tabular-nums;color:#d7eadb}
+article,.box{background:white;padding:16px 20px;margin:13px 0;border-radius:15px;border:1px solid #dbe4dd}
+.pick{display:flex;width:100%;align-items:center;gap:12px;text-align:left;padding:7px 8px;margin-top:3px}
+.pick b{background:#edf2ee;border-radius:7px;line-height:31px;text-align:center;min-width:31px;font-size:14px}
+.pick.selected,.pick.right{background:#e2f3e8}.pick.selected b,.pick.right b{color:white;background:#126054}.pick.wrong{background:#ffebe5}.pick.wrong b{background:#a13d28;color:white}
+.pick small{display:block}.seek{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+summary{cursor:pointer;font-weight:600;padding:4px 0}details{margin:10px 0}
+.line{border-top:1px solid #e2e8e4;padding:10px 0}.line b{font-size:14px;margin-right:10px;color:#116052}.line small{display:block}
+textarea{display:block;width:100%;padding:10px;margin:10px 0;border:1px solid #b2c8be;border-radius:7px;resize:vertical;background:#fafbf8}
+.explain{margin:12px 0 5px;background:#eff5ef;border-radius:10px;padding:13px}.explain p{font-size:15px}.action{padding:10px 17px}
+h1+p{color:#126054;font-weight:600;font-size:15px}#notice{color:#a13d28}.footer{margin-top:30px;border-top:1px solid #cdd9d4;padding-top:13px}
+@media(max-width:690px){main{padding:14px 12px 45px}h1{font-size:25px}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:14px}article,.box{padding:10px}.play{padding:11px;gap:9px}.play button{padding:4px}#play{width:38px;height:38px}#timer,.timeline b{font-size:12px}.pick{padding:8px 4px;gap:9px}.row{gap:5px}.sub{font-size:13px}.logo{margin-right:5px}.seek{font-size:13px;padding:6px}}
+</style>
+<main><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px;font-size:14px"><a href="../../index.html" style="color:#106354;text-decoration:none;font-weight:650">← 全部练习</a><a href="Training.mp3" download="2026-12-22.mp3">下载整套 MP3</a><button id="clearProgress">重做本套</button></div>
+<header><div><span class="logo">CET 4</span>四级强化</div><span>12 月 22 日 · 第 2 套</span></header>
+<h1>周日晚餐</h1><p>观点范围 · 真实动机 · 因果辨析</p>
+<p class="sub">2025 年 12 月四级第一套 Section B · 第 8–11 题改编，含重新编写的对话、题干和选项。第 5 题及专项短对话为原创。</p>
+<nav></nav>
+<div class="play"><button id="play" aria-label="播放"></button>
+<div class="timeline"><div class="row"><b id="now"></b><span id="timer"></span></div>
+<input id="range" type="range" min="0" max="1800" step=".1" value="0" aria-label="整套进度"></div>
+<button id="back">退 5 秒</button></div>
+<audio id="audio" preload="metadata"></audio>
+<div id="notice" role="status"></div>
+<div id="stage"></div>
+<div class="footer sub"><details><summary>题目出处与使用说明</summary><p>第 1–4 题据欧路整理的真题改编。新录音、对话和选项均为本次练习制作。以下网页含原题答案。</p><div id="sources"></div>
+<p>上方六个时间按钮可切换环节。听写、跟读和复述有较长停顿。首轮与复测分别记录，提交后才显示该轮答案。答题记录仅保存在本浏览器，可点上方按钮重做。</p></details></div>
+</main>
+<script>
+const d={"sources": [["欧路 · 2025 年 12 月四级第一套 Section B 第 8–11 题", "https://dict.eudic.net/Examination/CetExam?mediaid=ec51c75b-f5d2-11f0-8134-005056866eda"]], "dialogue": [["M", "Could you grab that cookbook from the windowsill? I marked a recipe for the dinner on Sunday.", "你能把窗台上的食谱递给我吗？我标了周日晚餐要用的一道菜。"], ["W", "I thought your sister was bringing dinner. Did she change her mind?", "我还以为你姐姐会带晚餐来。她改主意了吗？"], ["M", "She's bringing dessert. I'm handling the main course, and I'd like her boyfriend to have something he can eat.", "她带甜点。我负责主菜，想给她男朋友做一道他能吃的菜。"], ["W", "The green book, right? I almost handed you the notebook with our shopping list in it.", "是这本绿的吧？我差点把记购物清单的本子递给你。"], ["M", "That's it. There's a recipe with roasted peppers and white beans. I've never tried it, but it sounds pretty good.", "就是它。有一道烤甜椒配白豆。我没试过，不过听起来不错。"], ["W", "I can see how that would make a decent meal. What puzzles me is the idea of living on vegetables alone.", "我觉得那样也能做成一顿像样的饭。我疑惑的是只吃蔬菜这种做法。"], ["W", "Even with plenty of variety, I'd wonder whether I was getting everything my body needs.", "即使种类不少，我也会担心该摄取的营养有没有吃全。"], ["M", "He eats more than vegetables. There are beans, grains, and nuts in most of the meals he makes.", "他吃的不只是蔬菜。他做的大部分饭里都有豆类、谷物和坚果。"], ["W", "Was he trying to get fitter? I remember my neighbor gave up meat when she started training for a race.", "他是为了锻炼身体吗？我记得邻居开始备赛时就戒了肉。"], ["M", "It's not about training. He spent a summer volunteering at an animal shelter, and it changed the way he thought about how people treat animals.", "跟训练没关系。他有年暑假在动物收容所当志愿者，从此改变了对人类如何对待动物的看法。"], ["W", "So when he turned down that burger at the picnic, it wasn't because he disliked the taste.", "所以他在野餐时拒绝那个汉堡，并不是因为不喜欢味道。"], ["M", "Exactly. He's pretty consistent. He even asks whether the soup at a restaurant is made with meat stock.", "对。他一直坚持自己的原则。他甚至会问餐馆的汤是不是用肉汤做的。"], ["W", "I respect that. He also told me he doesn't like seeing dolphins perform for a crowd.", "我尊重这一点。他也说过不喜欢看海豚为观众表演。"], ["M", "He thinks animals shouldn't be kept for entertainment. I'm still thinking through what that means for places that keep animals for other reasons.", "他认为不该为了娱乐而圈养动物。但对于出于其他原因饲养动物的机构，我还在想该怎么看。"], ["W", "I wouldn't pay to see a dolphin show. But I'd take a child to a place where rescued animals are cared for and visitors can learn about them.", "我不会花钱看海豚表演。但我愿意带孩子去照顾获救动物、又能让访客了解它们的地方。"], ["M", "I'd draw that distinction too. An educational visit and an animal show serve different purposes.", "我也会这样区分。参观学习和动物表演的目的不同。"], ["M", "Anyway, let's try the beans first. If we like them, we can serve the same dish to everyone.", "总之，先试试这道豆子吧。好吃的话，每个人都可以吃同一道菜。"]], "passage": [["W", "When our college cafeteria began selling smaller portions, staff expected students to leave less food on their plates.", "学校食堂开始卖小份餐时，员工以为学生吃剩的食物会减少。"], ["W", "They did, but the amount of food thrown away each evening hardly fell. Most of the waste came from meals that were never served.", "餐盘剩菜确实少了，可每天晚上扔掉的食物总量几乎没降。大部分浪费来自根本没有卖出的饭菜。"], ["W", "The kitchen had been preparing the same number of meals every weekday, even on days when afternoon classes ended early.", "厨房每个工作日都准备相同数量的饭菜，包括下午早下课的日子。"], ["W", "Staff began using sales from each weekday to plan the next week's cooking. They also prepared a small extra batch only if needed.", "员工开始用每个工作日的销量来规划下一周，并只在需要时加做一小批。"], ["W", "By the end of the month, fewer meals were left in the kitchen, even though the number of students eating there had stayed about the same.", "到月底，厨房剩下的饭菜减少了，而在食堂就餐的学生人数大致不变。"], ["W", "The smaller portions stayed on the menu, but the biggest improvement came when the kitchen changed how much it cooked in advance.", "小份餐仍保留在菜单上，但最大的改善来自厨房调整了预先备餐的数量。"]], "questions": [["What does the man ask the woman to do?", "男士请女士做什么？", "C", "区分请求与计划", [["Read the recipe aloud.", "朗读食谱。"], ["Check what they need to buy.", "核对购物清单。"], ["Hand him a recipe book.", "把食谱递给他。"], ["Prepare the main course.", "准备主菜。"]], "grab that cookbook 是请她把书递过来。做主菜是男士自己的计划，购物清单是女士差点拿错的本子。"], ["What concerns the woman about a diet made up only of vegetables?", "对于只吃蔬菜的饮食，女士担心什么？", "A", "听出保留意见", [["It might not meet all nutritional needs.", "它可能无法满足全部营养需求。"], ["It might be too expensive to maintain.", "长期坚持可能太贵。"], ["It might not offer enough variety in taste.", "口味可能不够丰富。"], ["It might take too long to prepare.", "准备时间可能太长。"]], "Even with plenty of variety 先承认种类可以很多，随后担心是否摄取了所有需要的营养。"], ["What motivated the sister's boyfriend to stop eating meat?", "男士姐姐的男朋友为什么不吃肉？", "D", "区分猜测与动机", [["He wanted to improve his race performance.", "他想改善比赛成绩。"], ["He had lost his taste for meat.", "他不再喜欢肉的味道。"], ["He wanted to try his family's new recipes.", "他想试试家里的新菜谱。"], ["He became concerned about the way animals are treated.", "他开始关心动物受到怎样的对待。"]], "训练是女士用邻居举的例子。男士用志愿经历说明真正动机，拒绝汉堡也不是因为口味。"], ["What do the speakers agree on toward the end?", "对话末尾两人在哪一点上达成一致？", "B", "判断共识范围", [["Children should never visit places that keep animals.", "儿童永远不该去饲养动物的地方。"], ["Educational visits differ from animal shows.", "教育性参观与动物表演有区别。"], ["Dolphin performances help visitors learn about rescues.", "海豚表演能帮助游客了解救助。"], ["They should make a separate dish for each guest.", "应该给每位客人单独做一道菜。"]], "I'd draw that distinction too 表示认同前一句的区别。两人区分教育性参观与以娱乐为目的的表演。"], ["What made the biggest difference to the cafeteria's overall food waste?", "什么措施对食堂整体食物浪费的改善最大？", "C", "辨析两项措施", [["Making the portions smaller.", "缩小每份饭菜的分量。"], ["Serving fewer students in the evening.", "晚上减少就餐人数。"], ["Planning how much food to cook from sales figures.", "根据销量规划备餐量。"], ["Repeating the same menu each weekday.", "每个工作日重复同一份菜单。"]], "小份餐解决的是餐盘剩菜。总浪费主要来自未售出的饭菜。按销量备餐并按需加做，才减少了未售出的数量。"]], "focus": [["Listen for the request and distinguish it from the dinner plan.", "区分请求与晚餐分工。", 0, 5], ["What reservation does the woman express?", "女士对只吃蔬菜有什么顾虑？", 5, 8], ["Separate the suggested motive from the actual one.", "分别记录猜测的动机和真实动机。", 8, 12], ["Listen for agreement and identify its limits.", "找出表示认同的措辞，并说明认同的范围。", 12, 17], ["Which change reduced the overall waste?", "哪项措施减少了整体浪费？", 17, 23]], "dictation": [[0, "Could you grab that cookbook from the windowsill? I marked a recipe for the dinner on Sunday.", "你能把窗台上的食谱递给我吗？我标了周日晚餐要用的一道菜。"], [1, "I thought your sister was bringing dinner. Did she change her mind?", "我还以为你姐姐会带晚餐来。她改主意了吗？"], [5, "I can see how that would make a decent meal. What puzzles me is the idea of living on vegetables alone.", "我觉得那样也能做成一顿像样的饭。我疑惑的是只吃蔬菜这种做法。"], [6, "Even with plenty of variety, I'd wonder whether I was getting everything my body needs.", "即使种类不少，我也会担心该摄取的营养有没有吃全。"], [8, "Was he trying to get fitter? I remember my neighbor gave up meat when she started training for a race.", "他是为了锻炼身体吗？我记得邻居开始备赛时就戒了肉。"], [11, "Exactly. He's pretty consistent. He even asks whether the soup at a restaurant is made with meat stock.", "对。他一直坚持自己的原则。他甚至会问餐馆的汤是不是用肉汤做的。"], [15, "I'd draw that distinction too. An educational visit and an animal show serve different purposes.", "我也会这样区分。参观学习和动物表演的目的不同。"], [17, "When our college cafeteria began selling smaller portions, staff expected students to leave less food on their plates.", "学校食堂开始卖小份餐时，员工以为学生吃剩的食物会减少。"], [19, "The kitchen had been preparing the same number of meals every weekday, even on days when afternoon classes ended early.", "厨房每个工作日都准备相同数量的饭菜，包括下午早下课的日子。"], [22, "The smaller portions stayed on the menu, but the biggest improvement came when the kitchen changed how much it cooked in advance.", "小份餐仍保留在菜单上，但最大的改善来自厨房调整了预先备餐的数量。"]], "mini": [["Identify what the speaker is asking for.", "区分请求与原计划。", [["M", "I'm baking the bread myself. Could you find out whether we have any yeast left?", "我自己烤面包。你能看看还有没有酵母吗？"], ["W", "Sure. I'll check the cupboard before I go out.", "好。我出门前看看橱柜。"]], "请求是检查酵母库存，烤面包是男士自己的计划。"], ["Listen for the reservation after the compliment.", "听出表扬之后的保留意见。", [["W", "How do you like the new menu?", "你觉得新菜单怎么样？"], ["M", "The pictures look great. I just wish it told us which dishes contain nuts.", "照片很好看。要是能注明哪些菜含坚果就好了。"]], "wish 引出未满足的需求，即标明哪些菜含坚果。"], ["Explain the real reason for the decision.", "复述实际动机。", [["M", "Did you give up driving because parking got expensive?", "你是因为停车贵才不开车的吗？"], ["W", "The price hasn't changed. I switched to the bus so I could read on my way to work.", "价格没变。我改坐公交是为了上班路上能看书。"]], "停车费没变，真正原因在 so I could 后。"], ["State exactly what both speakers agree on.", "概括双方共识的具体范围。", [["W", "I wouldn't close the whole building. Just keep the upstairs rooms quiet during exams.", "我不会关闭整栋楼。考试期间只要让楼上的房间保持安静就好。"], ["M", "That seems fair. People can still talk downstairs.", "这挺合理。大家还是能在楼下说话。"]], "共识是楼上保持安静，楼下可交谈。"], ["Separate the improvement from the cause.", "区分变化与原因。", [["M", "The line got shorter after they added a register. Was that the reason?", "加了收银台后队伍变短了。是这个原因吗？"], ["W", "That register is still closed. Students can order in advance now, so most of them go straight to pickup.", "那台还没开。学生现在能提前点单，所以大多直接去取餐。"]], "时间先后不等于因果。预点单让大家跳过现场排队。"]], "titles": ["首轮盲听", "分段定位", "短句听写", "逐句跟读", "短对话迁移", "整组复测"], "instructions": [["Part one. Look over the choices. Listen to the conversation and answer questions one through four. Then listen to a short report and answer question five.", "先预览选项。长对话对应第 1 至 4 题，校园短文对应第 5 题。"], ["Part two. Listen again, one section at a time. Use the pause after each section to jot down the words that support your choice.", "按段复听。利用停顿记下支持你选择的词句。"], ["Part three. Take out a pen. You'll hear ten short extracts twice each. Write down exactly what you hear. Pay attention to small words and contractions.", "准备纸笔。每个片段读两遍，逐字听写，留意小词和缩读。"], ["Part four. Repeat each line during the pause. Try to match the speaker's stress and rhythm. If a line is long, repeat the last part first.", "在停顿时模仿重音和节奏。太长的句子可以先跟读后半句。"], ["Part five. Here are five new conversations. Listen once, retell the key detail aloud, then listen again to check. These are practice drills. You don't need to choose an answer.", "听五组新对话，第一次听后口头复述重点，再听一遍自查。本环节不计分。"], ["Part six. Put your notes aside. Listen one more time and make a fresh choice for each question.", "收起笔记，独立重做五题。"]], "starts": [0, 282.557, 548.293, 957.544, 1310.262, 1526.645], "secs": [282.557, 265.736, 409.251, 352.718, 216.383, 273.354], "points": [[31.307, 153.827, 167.247, 182.507, 197.477, 214.687, 266.827], [293.467, 342.276, 379.396, 425.775, 480.924], [561.313, 597.841, 628.649, 672.557, 708.665, 749.513, 790.761, 828.249, 873.277, 918.706], [970.084, 981.343, 990.757, 1004.476, 1016.191, 1032.667, 1048.132, 1060.482, 1074.359, 1087.602, 1105.823, 1117.935, 1133.023, 1145.968, 1162.622, 1182.014, 1195.674, 1208.698, 1226.047, 1243.356, 1259.693, 1277.697, 1294.173], [1324.752, 1363.577, 1398.811, 1438.626, 1480.931], [1540.899, 1663.419, 1676.839, 1692.099, 1707.069, 1724.279, 1776.419]]}, $=id=>document.getElementById(id), a=$('audio'), letters='ABCD',all=[...d.dialogue,...d.passage];
+const fmt=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');
+const picks={0:Array(5).fill(''),5:Array(5).fill('')},locked={0:false,5:false},notes={};
+let part=-1;
+const jump=(t,s)=>'<button class="seek" data-time="'+t+'">'+s+'</button>';
+const lines=(rows,offset=-1)=>rows.map(([r,e,z],i)=>'<div class="line"><b>'+(r==='W'?'女':'男')+'</b>'+e+'<small>'+z+'</small></div>').join('');
+const fold=(t,s)=>'<details><summary>'+t+'</summary>'+s+'</details>';
+const box=s=>'<article>'+s+'</article>';
+const score=n=>d.questions.filter((q,i)=>picks[n][i]===q[2]).length;
+function quiz(n){
+ const ans=picks[n],l=locked[n],pts=d.points[n];
+ let out='<p class="sub">每题留 10 秒作答。两轮选择独立保留，建议完成复测后再提交。进度自动保留在本浏览器。</p>';
+ if(l)out+='<h2>本轮答对 '+score(n)+' / 5'+(locked[0]&&locked[5]?'　首轮 '+score(0)+' → 复测 '+score(5):'')+'</h2>';
+ d.questions.forEach(([q,z,key,skill,options,reason],i)=>{
+ if(i===0||i===4)out+='<div class="row"><h2>'+(i?'短文理解':'长对话')+'</h2>'+jump(pts[i?5:0],'重听材料')+'</div>';
+ out+=box('<div class="row"><strong>第 '+(i+1)+' 题　<small>'+(i===4?'原创':'改编自原卷第 '+(i+8)+' 题')+'</small></strong>'+jump(pts[i===4?6:i+1],'重听问题')+'</div>'+
+ options.map(([e,c],j)=>{
+ let k=letters[j],state=l?(k===key?'right':ans[i]===k?'wrong':''):ans[i]===k?'selected':'';
+ return '<button class="pick '+state+'" aria-pressed="'+(ans[i]===k)+'" data-i="'+i+'" data-k="'+k+'" '+(l?'disabled':'')+'><b>'+k+'</b><span>'+e+(l?'<small>'+c+'</small>':'')+'</span></button>';
+ }).join('')+(l?'<div class="explain"><b>'+skill+' · 你的选择 '+ans[i]+' · 答案 '+key+'</b><p>'+q+'</p><small>'+z+'</small><p>'+reason+'</p></div>':''));
+ });
+ if(!l)out+='<div class="row"><strong id="count">已选 '+ans.filter(Boolean).length+' / 5</strong><button id="submit" class="action">提交本轮并看解析</button></div><p id="hint" role="status"></p>';
+ if(l)out+=box(fold('长对话原文与翻译',lines(d.dialogue))+fold('短文原文与翻译',lines(d.passage)));
+ return out;
+}
+function drills(n){
+ let pts=d.points[n],list=[null,d.focus,d.dictation,all,d.mini][n];
+ return list.map((r,i)=>{
+ const id=n+'-'+i;
+ let title=['','定位','听写','跟读','复述'][n]+' '+(i+1);
+ let text='',answer='';
+ if(n===1){text=r[1];answer=lines(all.slice(r[2],r[3]))}
+ if(n===2)answer=lines([[all[r[0]][0],r[1],r[2]]]);
+ if(n===3){text='<b>'+(r[0]==='W'?'女':'男')+'</b>　'+r[1];answer=r[2]}
+ if(n===4){text=r[1];answer=lines(r[2])+'<p>'+r[3]+'</p>'}
+ return box('<div class="row"><strong>'+title+'</strong>'+jump(pts[i],fmt(pts[i])+' 重听')+'</div><p>'+text+'</p>'+
+ (n<3?'<textarea rows="2" aria-label="'+title+'" data-note="'+id+'" placeholder="在这里记录，或写在纸上"></textarea>':'')+fold(n===3?'查看中文':'展开核对',answer));
+ }).join('');
+}
+function show(n){
+ part=n;
+ document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===n));
+ $('now').textContent=d.titles[n];
+ $('stage').innerHTML='<h2>'+d.titles[n]+'</h2><p>'+d.instructions[n][1]+'</p>'+(n===0||n===5?quiz(n):drills(n));
+ document.querySelectorAll('textarea').forEach(el=>{el.value=notes[el.dataset.note]||'';el.oninput=()=>notes[el.dataset.note]=el.value});
+}
+function tick(){
+ let t=a.currentTime,n=d.starts.filter(v=>v<=t+.001).length-1;
+ if(n!==part&&n>=0){const initial=part===-1;show(n);if(!initial)window.scrollTo(0,0)}
+ $('range').max=a.duration||d.starts[5]+d.secs[5];$('range').value=t;
+ $('timer').textContent=fmt(t)+' / '+fmt(Number($('range').max)+.5);
+}
+function play(){a.play().catch(()=>{$('notice').textContent='音频加载失败，请检查连接后重试或下载 MP3。'})}
+function icon(){
+ $('play').setAttribute('aria-label',a.paused?'播放':'暂停');
+ $('play').innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="'+(a.paused?'M6 3L22 12L6 21Z':'M5 3h5v18H5zM14 3h5v18h-5z')+'"/></svg>';
+}
+document.querySelector('nav').innerHTML=d.titles.map((s,i)=>'<button data-time="'+d.starts[i]+'"><small>'+fmt(d.starts[i])+'</small>'+s+'</button>').join('');
+$('sources').innerHTML=d.sources.map(([s,url])=>'<p><a target="_blank" rel="noopener" href="'+url+'">'+s+'</a></p>').join('');
+document.onclick=e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.time!==undefined){seekTo(Number(b.dataset.time),true);return}
+ if(b.dataset.k&&!locked[part]){
+ let i=Number(b.dataset.i);picks[part][i]=b.dataset.k;
+ b.parentNode.querySelectorAll('.pick').forEach(el=>{el.classList.toggle('selected',el===b);el.setAttribute('aria-pressed',String(el===b))});
+ $('count').textContent='已选 '+picks[part].filter(Boolean).length+' / 5';$('hint').textContent='';
+ }
+ if(b.id==='submit'){
+ let idx=picks[part].indexOf('');
+ if(idx!==-1){$('hint').textContent='请先完成第 '+(idx+1)+' 题。';return}
+ a.pause();locked[part]=true;show(part);window.scrollTo(0,0);
+ }
+};
+$('play').onclick=()=>a.paused?play():a.pause();
+$('back').onclick=()=>{a.currentTime=Math.max(0,a.currentTime-5);tick()};
+$('range').oninput=e=>{seekTo(Number(e.target.value),false)};
+a.onloadedmetadata=a.ontimeupdate=tick;a.onpause=a.onplay=a.onended=icon;
+
+const saveKey='cet-practice:2026-12-22';
+let previous={},lastWritten=-1;
+try{
+ previous=JSON.parse(localStorage.getItem(saveKey))||{};
+ if(previous.picks){Object.assign(picks,previous.picks);Object.assign(locked,previous.locked);Object.assign(notes,previous.notes)}
+}catch{}
+function saveProgress(){
+ try{
+   const time=a.readyState?a.currentTime:(previous.time||0);
+   localStorage.setItem(saveKey,JSON.stringify({time,picks,locked,notes}));
+ }catch{$('notice').textContent='当前浏览器无法保存练习进度。'}
+}
+window.addEventListener('pagehide',saveProgress);
+document.addEventListener('input',saveProgress);
+document.addEventListener('click',e=>{if(e.target.closest('.pick,#submit'))saveProgress()});
+a.addEventListener('pause',saveProgress);
+a.addEventListener('timeupdate',()=>{
+ const now=Math.floor(a.currentTime/4);
+ if(!a.paused && now!==lastWritten){saveProgress();lastWritten=now}
+});
+a.addEventListener('loadedmetadata',()=>{
+ if(previous.time>0 && previous.time<a.duration-1){a.currentTime=previous.time;tick()}
+},{once:true});
+$('clearProgress').onclick=()=>{
+ if(!confirm('清除本套在此浏览器的答题记录、笔记和播放进度？'))return;
+ a.pause();a.currentTime=0;
+ for(const k of [0,5]){picks[k].fill('');locked[k]=false}
+ for(const k in notes)delete notes[k];
+ previous={};show(0);tick();window.scrollTo(0,0);
+ try{localStorage.removeItem(saveKey)}catch{}
+};
+
+async function loadTrack(){
+ const file='Training.mp3';
+ try{
+   if(location.protocol.startsWith('http')){
+     const response=await fetch(file,{method:'HEAD'});
+     if(response.ok && response.headers.get('accept-ranges')!=='bytes'){
+       $('notice').textContent='正在加载音频以支持分段播放…';
+       const data=await fetch(file);
+       if(data.ok){a.src=URL.createObjectURL(await data.blob());return}
+     }
+   }
+ }catch{}finally{$('notice').textContent=''}
+ a.src=file;
+}
+function seekTo(t,autoplay){
+ previous.time=t;
+ const move=()=>{a.currentTime=t;tick();saveProgress();if(autoplay)play()};
+ if(a.readyState)move();
+ else a.addEventListener('loadedmetadata',move,{once:true});
+}
+
+loadTrack();icon();tick();
+</script></html>
