@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>落地后的第一天 · 四级听力精练</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193835;background:#f6f6ef;font:16px/1.6 'Segoe UI','Microsoft YaHei',sans-serif}
+main{max-width:910px;margin:auto;padding:20px 22px 60px}header,.row,nav,.play{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid #cdd9d4;padding-bottom:13px;font-weight:650;font-size:14px}
+.logo{background:#114d46;color:#ddf6a6;border-radius:7px;padding:5px 11px;margin-right:10px;letter-spacing:1px}
+h1{margin:18px 0 0;font-size:30px}h2{font-size:21px;margin:14px 0 4px}h3{font-size:17px;margin:7px 0}
+p{margin:5px 0}a,.seek{color:#126457}a:hover{text-decoration-thickness:2px}
+small,.sub{color:#526c67;font-size:14px}button,textarea{font:inherit;color:inherit}button{background:transparent;cursor:pointer;border:0;padding:7px 11px;border-radius:10px}
+button:hover{background:#e2ece6}button:focus-visible,summary:focus-visible{outline:3px solid #d79532}
+nav{gap:6px;margin:17px 0 9px}nav button{flex:1;border:1px solid #cedad5;text-align:left;font-size:15px;white-space:nowrap;padding:9px 12px}
+nav small{display:block;font:13px/1.65 Consolas,monospace}
+nav .on,nav .on:hover,.action,.action:hover{background:#126054;color:white}nav .on small{color:#ccedc9}
+.play{background:#123f3b;padding:16px 20px;color:white;border-radius:16px;gap:17px;position:sticky;top:4px;z-index:2;box-shadow:0 5px 15px #17372e12}
+.play button{color:#e3f4e6;font-size:14px}.play button:hover{background:#23554d}
+#play{width:48px;height:48px;color:#10463e;border-radius:50%;background:#d3f29b;display:grid;place-items:center;flex:none}
+.timeline{flex:1;min-width:0}input[type=range]{margin:5px 0 0;cursor:pointer;width:100%;accent-color:#cbf29e}
+#timer{font-size:14px;font-variant-numeric:tabular-nums;color:#d7eadb}
+article,.box{background:white;padding:16px 20px;margin:13px 0;border-radius:15px;border:1px solid #dbe4dd}
+.pick{display:flex;width:100%;align-items:center;gap:12px;text-align:left;padding:7px 8px;margin-top:3px}
+.pick b{background:#edf2ee;border-radius:7px;line-height:31px;text-align:center;min-width:31px;font-size:14px}
+.pick.selected,.pick.right{background:#e2f3e8}.pick.selected b,.pick.right b{color:white;background:#126054}.pick.wrong{background:#ffebe5}.pick.wrong b{background:#a13d28;color:white}
+.pick small{display:block}.seek{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+summary{cursor:pointer;font-weight:600;padding:4px 0}details{margin:10px 0}
+.line{border-top:1px solid #e2e8e4;padding:10px 0}.line b{font-size:14px;margin-right:10px;color:#116052}.line small{display:block}
+textarea{display:block;width:100%;padding:10px;margin:10px 0;border:1px solid #b2c8be;border-radius:7px;resize:vertical;background:#fafbf8}
+.explain{margin:12px 0 5px;background:#eff5ef;border-radius:10px;padding:13px}.explain p{font-size:15px}.action{padding:10px 17px}
+h1+p{color:#126054;font-weight:600;font-size:15px}#notice{color:#a13d28}.footer{margin-top:30px;border-top:1px solid #cdd9d4;padding-top:13px}
+@media(max-width:690px){main{padding:14px 12px 45px}h1{font-size:25px}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{font-size:14px}article,.box{padding:10px}.play{padding:11px;gap:9px}.play button{padding:4px}#play{width:38px;height:38px}#timer,.timeline b{font-size:12px}.pick{padding:8px 4px;gap:9px}.row{gap:5px}.sub{font-size:13px}.logo{margin-right:5px}.seek{font-size:13px;padding:6px}}
+</style>
+<main><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px;font-size:14px"><a href="../../index.html" style="color:#106354;text-decoration:none;font-weight:650">← 全部练习</a><a href="Training.mp3" download="2026-12-24.mp3">下载整套 MP3</a><button id="clearProgress">重做本套</button></div>
+<header><div><span class="logo">CET 4</span>四级强化</div><span>12 月 24 日 · 第 3 套</span></header>
+<h1>落地后的第一天</h1><p>评价范围 · 言外之意 · 因果辨析</p>
+<p class="sub">2025 年 12 月四级第一套 Section B · 第 12–15 题改编，含重新编写的对话、题干和选项。第 5 题及专项短对话为原创。</p>
+<nav></nav>
+<div class="play"><button id="play" aria-label="播放"></button>
+<div class="timeline"><div class="row"><b id="now"></b><span id="timer"></span></div>
+<input id="range" type="range" min="0" max="1800" step=".1" value="0" aria-label="整套进度"></div>
+<button id="back">退 5 秒</button></div>
+<audio id="audio" preload="metadata"></audio>
+<div id="notice" role="status"></div>
+<div id="stage"></div>
+<div class="footer sub"><details><summary>题目出处与使用说明</summary><p>第 1–4 题据欧路整理的真题改编。新录音、对话和选项均为本次练习制作。以下网页含原题答案。</p><div id="sources"></div>
+<p>上方六个时间按钮可切换环节。听写、跟读和复述有较长停顿。首轮与复测分别记录，提交后才显示该轮答案。答题记录仅保存在本浏览器，可点上方按钮重做。</p></details></div>
+</main>
+<script>
+const d={"sources": [["欧路 · 2025 年 12 月四级第一套 Section B 第 12–15 题", "https://dict.eudic.net/Examination/CetExam?mediaid=ec51c75b-f5d2-11f0-8134-005056866eda"]], "dialogue": [["M", "Did you finish that documentary about overnight flights? I thought the baggage segment would be the best part, but I nearly skipped it.", "你看完那部讲夜间航班的纪录片了吗？我原以为行李那段最精彩，结果差点跳过。"], ["W", "I did. I liked the scene where the crew prepared the cabin in the dark. Which part stood out to you?", "看完了。我喜欢机组在黑暗中准备客舱的那一幕。你对哪段印象最深？"], ["M", "The interview about why your body still thinks it's midnight when you land at lunchtime. I'd never heard anyone explain the mismatch that clearly.", "讲为什么落地时明明是午饭时间，身体却还觉得是半夜的那段采访。第一次听人把这种错位解释得这么清楚。"], ["W", "So it wasn't the part about how the crew works in shifts?", "所以你喜欢的不是机组怎么轮班的部分？"], ["M", "No, that was interesting too, but it didn't explain why I was wide awake at three in the morning after my last trip.", "不是，那也有意思，但没解释我上次旅行回来为什么凌晨三点还毫无睡意。"], ["W", "The presenter said he used to plan a full day of sightseeing as soon as he arrived. Are you going to do what he did?", "主持人说他以前一到就安排一整天观光。你也打算这么做吗？"], ["M", "Just the opposite. The interview guest said she always leaves the first morning free. I've already removed the museum from my schedule.", "恰恰相反。受访嘉宾总是把第一天上午空出来。我已经把博物馆从日程里删掉了。"], ["W", "You're still going to see the museum, though?", "不过你还是会去博物馆吧？"], ["M", "Sure, just on the second afternoon. If I'm exhausted when I arrive, I won't have to drag myself across town.", "当然，只是改到第二天下午。如果抵达时累坏了，就不用硬撑着穿过全城。"], ["W", "I rarely need that kind of buffer. Even after a big change in time zones, I usually fall into the local routine by the next day.", "我很少需要这种缓冲。即使跨了很多时区，我通常第二天就能适应当地作息。"], ["M", "Lucky you. You must find flying a lot easier than I do.", "你真幸运。你肯定觉得坐飞机比我轻松多了。"], ["W", "Once I've landed, yes. The night before a flight, I barely sleep. If there's a train, I'll sometimes take it even if it costs more.", "落地以后确实如此。可起飞前夜我几乎睡不着。如果有火车，即使更贵，我有时也会坐火车。"], ["M", "I thought it was just the noise that bothered you.", "我以为你只是嫌噪声烦。"], ["W", "The noise doesn't help, but it's the anticipation. And by the way, when our office asked people anonymously, quite a few admitted to turning down trips for the same reason.", "噪声确实让人更难受，但真正折磨我的是事前的焦虑。对了，公司匿名调查时，好些人承认也因为这个原因拒绝出差。"], ["M", "I'd never have guessed that. Almost nobody ever mentions it when we're booking travel.", "我真想不到。我们订出差行程时几乎没人提这事。"], ["W", "Exactly. If managers think it's only one or two people, they may overlook a barrier that's keeping quite a few colleagues from taking part.", "对。如果管理者以为只有一两个人这样，就可能忽略一个影响不少同事参与的障碍。"], ["M", "That would make a better follow-up episode than another segment about luggage.", "拿这个拍续集会比再讲一段行李更有意思。"]], "passage": [["W", "The campus library introduced a text alert to tell students when a group study room became available. Staff expected the alerts to make it easier to find a room.", "校园图书馆推出短信提醒，通知学生何时有空闲的小组自习室。馆员希望提醒能让找房间更容易。"], ["W", "After two weeks, however, the number of complaints barely changed. Rooms were being booked, but many stood empty while other students waited outside.", "然而两周后投诉数量几乎没变。房间都被订了，可不少房间空着，还有学生在外面等候。"], ["W", "The staff found that people often made a backup reservation at a second location. When they chose the other room, they rarely canceled the first one.", "馆员发现，学生经常在另一个地点再订一间备用。选用另一间时，他们很少取消第一间。"], ["W", "Rather than sending more alerts, the library asked groups to check in within ten minutes. After that, unused reservations were released automatically.", "图书馆没有增加提醒，而是要求小组在十分钟内签到。超时后，未使用的预约会自动释放。"], ["W", "The number of rooms and opening hours stayed the same, but students found it much easier to book a room on busy afternoons.", "房间数量和开放时间都没变，但学生发现繁忙的下午更容易订到房间了。"], ["W", "The change worked because it made unused rooms available, not because it told students about them any faster.", "这项调整之所以有效，是因为它释放了闲置房间，而不是因为通知变快。"]], "questions": [["Which part of the documentary held the man's attention most?", "纪录片的哪个部分最吸引男士？", "B", "辨别评价强度", [["How crews divide their duties.", "机组如何分工。"], ["Why the body takes time to adjust after flying.", "飞行后身体为何需要时间适应。"], ["How passengers can avoid losing luggage.", "乘客如何避免丢行李。"], ["What crews do before turning off the lights.", "机组关灯前做什么。"]], "男士重点评价的是解释身体时间与当地时间不一致的那段。轮班也有意思，但不是最吸引他的部分。"], ["What will the man do differently on his next trip?", "男士下次旅行会做什么调整？", "D", "辨认建议与行动", [["Visit the museum as soon as he lands.", "落地后立刻参观博物馆。"], ["Book a later flight to arrive in the afternoon.", "改订下午抵达的航班。"], ["Follow the presenter's original sightseeing routine.", "按主持人原来的安排去观光。"], ["Leave his first morning without plans.", "第一天上午不安排行程。"]], "Just the opposite 否定照搬主持人的旧做法。博物馆延到第二天下午，为第一天上午留出空档。"], ["In what respect does the woman have an easier time than the man?", "女士在哪方面比男士轻松？", "A", "判断比较范围", [["Her daily schedule adjusts quickly after arrival.", "落地后她能很快调整作息。"], ["She sleeps well in the hours before departure.", "出发前她能睡得很好。"], ["She is less bothered by noise in the cabin.", "她不太受客舱噪声影响。"], ["She finds cheaper ways to travel by rail.", "她能找到更便宜的火车出行方式。"]], "Once I've landed, yes 限定了比较范围。她到达后能很快适应当地时间，飞行前却会焦虑失眠。"], ["Why does the woman think fear of flying matters at work?", "女士为什么认为职场需要重视对飞行的恐惧？", "C", "听出话语含义", [["It has increased the cost of every trip.", "它增加了每次旅行的成本。"], ["It prevents managers from buying tickets in advance.", "它让管理者无法提前购票。"], ["It may keep more colleagues from participating than managers realize.", "它可能让比管理者所知更多的同事无法参与。"], ["It mainly affects colleagues who have never traveled.", "它主要影响没有出行经历的同事。"]], "匿名调查显示，有不少人因此拒绝出差。她担心管理者从平时很少有人提及这一点，误判问题的影响范围。"], ["Why did it become easier to book a library study room?", "为什么图书馆的小组自习室变得更容易预约？", "B", "区分机制与结果", [["Alerts reached students much faster.", "学生能更快收到提醒。"], ["Unused bookings stopped blocking available rooms.", "未使用的预约不再占住可用房间。"], ["The library provided more rooms at peak times.", "图书馆在高峰期提供了更多房间。"], ["Students were allowed to stay until closing time.", "学生可以使用房间直到闭馆。"]], "短信提醒上线后投诉没有明显变化。十分钟签到规则释放了空占的房间，提高了实际可预约数量。"]], "focus": [["Which segment mattered most to him?", "找出评价最强的一处。", 0, 5], ["Contrast the two travel plans.", "对比主持人与男士的安排。", 5, 9], ["Where does the comparison stop?", "判断女士在哪个方面有优势。", 9, 13], ["Explain why the concern could go unnoticed.", "解释为什么这个问题容易被忽略。", 13, 17], ["Trace the cause of the improvement.", "按顺序找出改善的原因。", 17, 23]], "dictation": [[1, "I did. I liked the scene where the crew prepared the cabin in the dark. Which part stood out to you?", "看完了。我喜欢机组在黑暗中准备客舱的那一幕。你对哪段印象最深？"], [4, "No, that was interesting too, but it didn't explain why I was wide awake at three in the morning after my last trip.", "不是，那也有意思，但没解释我上次旅行回来为什么凌晨三点还毫无睡意。"], [5, "The presenter said he used to plan a full day of sightseeing as soon as he arrived. Are you going to do what he did?", "主持人说他以前一到就安排一整天观光。你也打算这么做吗？"], [7, "You're still going to see the museum, though?", "不过你还是会去博物馆吧？"], [10, "Lucky you. You must find flying a lot easier than I do.", "你真幸运。你肯定觉得坐飞机比我轻松多了。"], [12, "I thought it was just the noise that bothered you.", "我以为你只是嫌噪声烦。"], [14, "I'd never have guessed that. Almost nobody ever mentions it when we're booking travel.", "我真想不到。我们订出差行程时几乎没人提这事。"], [18, "After two weeks, however, the number of complaints barely changed. Rooms were being booked, but many stood empty while other students waited outside.", "然而两周后投诉数量几乎没变。房间都被订了，可不少房间空着，还有学生在外面等候。"], [20, "Rather than sending more alerts, the library asked groups to check in within ten minutes. After that, unused reservations were released automatically.", "图书馆没有增加提醒，而是要求小组在十分钟内签到。超时后，未使用的预约会自动释放。"], [22, "The change worked because it made unused rooms available, not because it told students about them any faster.", "这项调整之所以有效，是因为它释放了闲置房间，而不是因为通知变快。"]], "mini": [["What impressed the listener most?", "辨别最强评价", [["W", "I liked the interview, but the demonstration finally showed me how the machine works.", "我喜欢采访，但演示终于让我看懂了机器怎么运转。"], ["M", "Same here. The interview had some interesting facts, though.", "我也是。不过采访也提到了一些有意思的事实。"]], "演示让两人真正理解原理。"], ["Identify the change in plans.", "区分新旧计划", [["M", "Still taking the early train to the conference?", "还坐早班火车去开会吗？"], ["W", "I was going to, but I'll take the evening train the day before so I can set up before anyone arrives.", "本来是的，但我会提前一天坐晚班车，好在别人到之前布置会场。"]], "实际计划是前一天晚班车。"], ["Identify the limits of the agreement.", "限定同意的范围", [["W", "So you liked the whole new schedule?", "所以你喜欢整套新排班？"], ["M", "The later start is great. The shorter lunch break, I could do without.", "晚一点开始很棒。午休缩短我就不喜欢了。"]], "只赞同推后开始。"], ["Explain the concern about participation.", "推断参与障碍", [["M", "Nobody complained about the online registration form.", "没有人抱怨网上报名表。"], ["W", "That may be because the people who couldn't open it never got far enough to give us feedback.", "可能是因为打不开的人根本没走到能给我们反馈的那一步。"]], "没有投诉可能是因为遇到障碍的人没有反馈渠道。"], ["Identify what actually cut delays.", "辨认真正原因", [["W", "Did the new signs make the line move faster?", "新标牌让队伍走得快了吗？"], ["M", "People still ask where to stand. What helped was opening a second desk at noon.", "大家还是会问站哪儿。真正有帮助的是中午增开一个服务台。"]], "增开服务台减少延迟。"]], "titles": ["首轮盲听", "分段定位", "短句听写", "逐句跟读", "短对话迁移", "整组复测"], "instructions": [["Part one. Look over the choices. Listen to the conversation and answer questions one through four. Then listen to a short report and answer question five.", "先预览选项。长对话对应第 1 至 4 题，校园短文对应第 5 题。"], ["Part two. Listen again, one section at a time. Use the pause after each section to jot down the words that support your choice.", "按段复听。利用停顿记下支持你选择的词句。"], ["Part three. Take out a pen. You'll hear ten short extracts twice each. Write down exactly what you hear. Pay attention to small words and contractions.", "准备纸笔。每个片段读两遍，逐字听写，留意小词和缩读。"], ["Part four. Repeat each line during the pause. Try to match the speaker's stress and rhythm. If a line is long, repeat the last part first.", "在停顿时模仿重音和节奏。太长的句子可以先跟读后半句。"], ["Part five. Here are five new conversations. Listen once, retell the key detail aloud, then listen again to check. These are practice drills. You don't need to choose an answer.", "听五组新对话，第一次听后口头复述重点，再听一遍自查。本环节不计分。"], ["Part six. Put your notes aside. Listen one more time and make a fresh choice for each question.", "收起笔记，独立重做五题。"]], "starts": [0, 295.095, 565.191, 947.081, 1310.074, 1512.882], "secs": [295.095, 270.096, 381.89, 362.993, 202.808, 287.119], "points": [[29.425, 158.275, 173.015, 186.915, 202.045, 220.145, 280.085], [306.005, 357.378, 400.392, 441.865, 491.508], [578.211, 618.631, 661.333, 705.475, 726.979, 755.204, 778.569, 810.136, 860.837, 911.888], [959.621, 976.08, 990.04, 1007.351, 1014.399, 1029.135, 1043.965, 1062.185, 1066.961, 1082.435, 1099.898, 1108.328, 1128.423, 1133.653, 1158.349, 1168.579, 1189.601, 1198.619, 1218.903, 1239.376, 1258.789, 1280.172, 1296.177], [1324.564, 1364.042, 1404.429, 1438.227, 1476.894], [1526.481, 1655.331, 1670.071, 1683.971, 1699.101, 1717.201, 1777.141]]}, $=id=>document.getElementById(id), a=$('audio'), letters='ABCD',all=[...d.dialogue,...d.passage];
+const fmt=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');
+const picks={0:Array(5).fill(''),5:Array(5).fill('')},locked={0:false,5:false},notes={};
+let part=-1;
+const jump=(t,s)=>'<button class="seek" data-time="'+t+'">'+s+'</button>';
+const lines=(rows,offset=-1)=>rows.map(([r,e,z],i)=>'<div class="line"><b>'+(r==='W'?'女':'男')+'</b>'+e+'<small>'+z+'</small></div>').join('');
+const fold=(t,s)=>'<details><summary>'+t+'</summary>'+s+'</details>';
+const box=s=>'<article>'+s+'</article>';
+const score=n=>d.questions.filter((q,i)=>picks[n][i]===q[2]).length;
+function quiz(n){
+ const ans=picks[n],l=locked[n],pts=d.points[n];
+ let out='<p class="sub">每题留 10 秒作答。两轮选择独立保留，建议完成复测后再提交。进度自动保留在本浏览器。</p>';
+ if(l)out+='<h2>本轮答对 '+score(n)+' / 5'+(locked[0]&&locked[5]?'　首轮 '+score(0)+' → 复测 '+score(5):'')+'</h2>';
+ d.questions.forEach(([q,z,key,skill,options,reason],i)=>{
+ if(i===0||i===4)out+='<div class="row"><h2>'+(i?'短文理解':'长对话')+'</h2>'+jump(pts[i?5:0],'重听材料')+'</div>';
+ out+=box('<div class="row"><strong>第 '+(i+1)+' 题　<small>'+(i===4?'原创':'改编自原卷第 '+(i+12)+' 题')+'</small></strong>'+jump(pts[i===4?6:i+1],'重听问题')+'</div>'+
+ options.map(([e,c],j)=>{
+ let k=letters[j],state=l?(k===key?'right':ans[i]===k?'wrong':''):ans[i]===k?'selected':'';
+ return '<button class="pick '+state+'" aria-pressed="'+(ans[i]===k)+'" data-i="'+i+'" data-k="'+k+'" '+(l?'disabled':'')+'><b>'+k+'</b><span>'+e+(l?'<small>'+c+'</small>':'')+'</span></button>';
+ }).join('')+(l?'<div class="explain"><b>'+skill+' · 你的选择 '+ans[i]+' · 答案 '+key+'</b><p>'+q+'</p><small>'+z+'</small><p>'+reason+'</p></div>':''));
+ });
+ if(!l)out+='<div class="row"><strong id="count">已选 '+ans.filter(Boolean).length+' / 5</strong><button id="submit" class="action">提交本轮并看解析</button></div><p id="hint" role="status"></p>';
+ if(l)out+=box(fold('长对话原文与翻译',lines(d.dialogue))+fold('短文原文与翻译',lines(d.passage)));
+ return out;
+}
+function drills(n){
+ let pts=d.points[n],list=[null,d.focus,d.dictation,all,d.mini][n];
+ return list.map((r,i)=>{
+ const id=n+'-'+i;
+ let title=['','定位','听写','跟读','复述'][n]+' '+(i+1);
+ let text='',answer='';
+ if(n===1){text=r[1];answer=lines(all.slice(r[2],r[3]))}
+ if(n===2)answer=lines([[all[r[0]][0],r[1],r[2]]]);
+ if(n===3){text='<b>'+(r[0]==='W'?'女':'男')+'</b>　'+r[1];answer=r[2]}
+ if(n===4){text=r[1];answer=lines(r[2])+'<p>'+r[3]+'</p>'}
+ return box('<div class="row"><strong>'+title+'</strong>'+jump(pts[i],fmt(pts[i])+' 重听')+'</div><p>'+text+'</p>'+
+ (n<3?'<textarea rows="2" aria-label="'+title+'" data-note="'+id+'" placeholder="在这里记录，或写在纸上"></textarea>':'')+fold(n===3?'查看中文':'展开核对',answer));
+ }).join('');
+}
+function show(n){
+ part=n;
+ document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===n));
+ $('now').textContent=d.titles[n];
+ $('stage').innerHTML='<h2>'+d.titles[n]+'</h2><p>'+d.instructions[n][1]+'</p>'+(n===0||n===5?quiz(n):drills(n));
+ document.querySelectorAll('textarea').forEach(el=>{el.value=notes[el.dataset.note]||'';el.oninput=()=>notes[el.dataset.note]=el.value});
+}
+function tick(){
+ let t=a.currentTime,n=d.starts.filter(v=>v<=t+.001).length-1;
+ if(n!==part&&n>=0){const initial=part===-1;show(n);if(!initial)window.scrollTo(0,0)}
+ $('range').max=a.duration||d.starts[5]+d.secs[5];$('range').value=t;
+ $('timer').textContent=fmt(t)+' / '+fmt(Number($('range').max)+.5);
+}
+function play(){a.play().catch(()=>{$('notice').textContent='音频加载失败，请检查连接后重试或下载 MP3。'})}
+function icon(){
+ $('play').setAttribute('aria-label',a.paused?'播放':'暂停');
+ $('play').innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="'+(a.paused?'M6 3L22 12L6 21Z':'M5 3h5v18H5zM14 3h5v18h-5z')+'"/></svg>';
+}
+document.querySelector('nav').innerHTML=d.titles.map((s,i)=>'<button data-time="'+d.starts[i]+'"><small>'+fmt(d.starts[i])+'</small>'+s+'</button>').join('');
+$('sources').innerHTML=d.sources.map(([s,url])=>'<p><a target="_blank" rel="noopener" href="'+url+'">'+s+'</a></p>').join('');
+document.onclick=e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.time!==undefined){seekTo(Number(b.dataset.time),true);return}
+ if(b.dataset.k&&!locked[part]){
+ let i=Number(b.dataset.i);picks[part][i]=b.dataset.k;
+ b.parentNode.querySelectorAll('.pick').forEach(el=>{el.classList.toggle('selected',el===b);el.setAttribute('aria-pressed',String(el===b))});
+ $('count').textContent='已选 '+picks[part].filter(Boolean).length+' / 5';$('hint').textContent='';
+ }
+ if(b.id==='submit'){
+ let idx=picks[part].indexOf('');
+ if(idx!==-1){$('hint').textContent='请先完成第 '+(idx+1)+' 题。';return}
+ a.pause();locked[part]=true;show(part);window.scrollTo(0,0);
+ }
+};
+$('play').onclick=()=>a.paused?play():a.pause();
+$('back').onclick=()=>{a.currentTime=Math.max(0,a.currentTime-5);tick()};
+$('range').oninput=e=>{seekTo(Number(e.target.value),false)};
+a.onloadedmetadata=a.ontimeupdate=tick;a.onpause=a.onplay=a.onended=icon;
+
+const saveKey='cet-practice:2026-12-24';
+let previous={},lastWritten=-1;
+try{
+ previous=JSON.parse(localStorage.getItem(saveKey))||{};
+ if(previous.picks){Object.assign(picks,previous.picks);Object.assign(locked,previous.locked);Object.assign(notes,previous.notes)}
+}catch{}
+function saveProgress(){
+ try{
+   const time=a.readyState?a.currentTime:(previous.time||0);
+   localStorage.setItem(saveKey,JSON.stringify({time,picks,locked,notes}));
+ }catch{$('notice').textContent='当前浏览器无法保存练习进度。'}
+}
+window.addEventListener('pagehide',saveProgress);
+document.addEventListener('input',saveProgress);
+document.addEventListener('click',e=>{if(e.target.closest('.pick,#submit'))saveProgress()});
+a.addEventListener('pause',saveProgress);
+a.addEventListener('timeupdate',()=>{
+ const now=Math.floor(a.currentTime/4);
+ if(!a.paused && now!==lastWritten){saveProgress();lastWritten=now}
+});
+a.addEventListener('loadedmetadata',()=>{
+ if(previous.time>0 && previous.time<a.duration-1){a.currentTime=previous.time;tick()}
+},{once:true});
+$('clearProgress').onclick=()=>{
+ if(!confirm('清除本套在此浏览器的答题记录、笔记和播放进度？'))return;
+ a.pause();a.currentTime=0;
+ for(const k of [0,5]){picks[k].fill('');locked[k]=false}
+ for(const k in notes)delete notes[k];
+ previous={};show(0);tick();window.scrollTo(0,0);
+ try{localStorage.removeItem(saveKey)}catch{}
+};
+
+async function loadTrack(){
+ const file='Training.mp3';
+ try{
+   if(location.protocol.startsWith('http')){
+     const response=await fetch(file,{method:'HEAD'});
+     if(response.ok && response.headers.get('accept-ranges')!=='bytes'){
+       $('notice').textContent='正在加载音频以支持分段播放…';
+       const data=await fetch(file);
+       if(data.ok){a.src=URL.createObjectURL(await data.blob());return}
+     }
+   }
+ }catch{}finally{$('notice').textContent=''}
+ a.src=file;
+}
+function seekTo(t,autoplay){
+ previous.time=t;
+ const move=()=>{a.currentTime=t;tick();saveProgress();if(autoplay)play()};
+ if(a.readyState)move();
+ else a.addEventListener('loadedmetadata',move,{once:true});
+}
+
+loadTrack();icon();tick();
+</script></html>
